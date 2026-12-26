@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="340" rx="14" fill="#0f1724"/>
+  <text x="28" y="40" fill="#e8edf5" font-size="19" font-weight="600">Внутри — математика и инженерия, а не магия</text>
+
+  <g>
+    <rect x="28" y="66" width="228" height="196" rx="12" fill="#151f2f" stroke="#243044"/>
+    <text x="46" y="96" fill="#8b99b0" font-size="13" letter-spacing="1">ОТКУДА БЕРЁТСЯ</text>
+    <text x="46" y="122" fill="#e8edf5" font-size="16" font-weight="600">Текст как числа</text>
+    <text x="46" y="150" fill="#c9d4e4" font-size="13">Фраза режется на токены,</text>
+    <text x="46" y="170" fill="#c9d4e4" font-size="13">каждый становится вектором</text>
+    <text x="46" y="190" fill="#c9d4e4" font-size="13">из тысяч чисел.</text>
+    <text x="46" y="222" fill="#8b99b0" font-size="12">Пример: «отгрузка» →</text>
+    <text x="46" y="242" fill="#8b99b0" font-size="12">[0.31, −1.02, 0.77, …]</text>
+  </g>
+
+  <g>
+    <rect x="286" y="66" width="248" height="196" rx="12" fill="#16233a" stroke="#35548c"/>
+    <text x="304" y="96" fill="#8b99b0" font-size="13" letter-spacing="1">ЧТО ПРОИСХОДИТ</text>
+    <text x="304" y="122" fill="#e8edf5" font-size="16" font-weight="600">Матрицы и вероятности</text>
+    <text x="304" y="150" fill="#c9d4e4" font-size="13">Миллиарды весов умножаются</text>
+    <text x="304" y="170" fill="#c9d4e4" font-size="13">на числа текста, складываются</text>
+    <text x="304" y="190" fill="#c9d4e4" font-size="13">и превращаются в проценты.</text>
+    <text x="304" y="222" fill="#9fc0ff" font-size="13" font-family="Consolas, monospace">y = W·x + b</text>
+    <text x="304" y="244" fill="#8b99b0" font-size="12">W — веса, x — текст, b — сдвиг</text>
+  </g>
+
+  <g>
+    <rect x="564" y="66" width="228" height="196" rx="12" fill="#151f2f" stroke="#243044"/>
+    <text x="582" y="96" fill="#8b99b0" font-size="13" letter-spacing="1">КАК УЧИЛИ</text>
+    <text x="582" y="122" fill="#e8edf5" font-size="16" font-weight="600">Градиентный спуск</text>
+    <text x="582" y="150" fill="#c9d4e4" font-size="13">Модель отвечает, её сравнивают</text>
+    <text x="582" y="170" fill="#c9d4e4" font-size="13">с правильным ответом, считают</text>
+    <text x="582" y="190" fill="#c9d4e4" font-size="13">ошибку и чуть правят веса —</text>
+    <text x="582" y="210" fill="#c9d4e4" font-size="13">так миллионы раз.</text>
+    <text x="582" y="242" fill="#8b99b0" font-size="12">Ошибка уменьшается шаг за шагом</text>
+  </g>
+
+  <g stroke="#4b86ff" stroke-width="2" fill="none" opacity="0.7">
+    <path d="M258 164 L282 164"/><path d="M278 158 L284 164 L278 170"/>
+    <path d="M536 164 L560 164"/><path d="M556 158 L562 164 L556 170"/>
+  </g>
+
+  <text x="28" y="300" fill="#e8edf5" font-size="14" font-weight="600">Принцип подсмотрен у мозга:</text>
+  <text x="248" y="300" fill="#c9d4e4" font-size="14">нейроны и связи → искусственные нейроны и веса.</text>
+  <text x="28" y="324" fill="#6f7d94" font-size="13">Но это упрощённая математическая модель, а не копия мозга: сознания, намерений и «понимания» в ней нет.</text>
+</svg>

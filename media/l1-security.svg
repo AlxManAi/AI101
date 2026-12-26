@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="320" rx="14" fill="#0f1724"/>
+  <text x="28" y="40" fill="#e8edf5" font-size="19" font-weight="600">Безопасность: что остаётся внутри компании</text>
+  <text x="28" y="66" fill="#8b99b0" font-size="14">Запрос уходит на чужой сервер, поэтому в чат идёт обезличенная суть, а данные остаются у нас.</text>
+
+  <g>
+    <rect x="28" y="88" width="182" height="150" rx="12" fill="#221720" stroke="#5b2a35"/>
+    <circle cx="119" cy="128" r="17" fill="none" stroke="#d7677f" stroke-width="2"/>
+    <circle cx="119" cy="122" r="6" fill="#d7677f"/>
+    <path d="M108 140 q11 -10 22 0" stroke="#d7677f" stroke-width="2" fill="none"/>
+    <text x="119" y="170" fill="#ffd7df" font-size="14" font-weight="600" text-anchor="middle">Персональные данные</text>
+    <text x="119" y="192" fill="#c9a8b1" font-size="12" text-anchor="middle">паспорт, адреса,</text>
+    <text x="119" y="210" fill="#c9a8b1" font-size="12" text-anchor="middle">телефоны, медданные</text>
+  </g>
+
+  <g>
+    <rect x="226" y="88" width="182" height="150" rx="12" fill="#221720" stroke="#5b2a35"/>
+    <rect x="303" y="112" width="28" height="20" rx="4" fill="none" stroke="#d7677f" stroke-width="2"/>
+    <path d="M310 112 v-7 a7 7 0 0 1 14 0 v7" stroke="#d7677f" stroke-width="2" fill="none"/>
+    <text x="317" y="170" fill="#ffd7df" font-size="14" font-weight="600" text-anchor="middle">Пароли и доступы</text>
+    <text x="317" y="192" fill="#c9a8b1" font-size="12" text-anchor="middle">логины, ключи,</text>
+    <text x="317" y="210" fill="#c9a8b1" font-size="12" text-anchor="middle">коды доступа</text>
+  </g>
+
+  <g>
+    <rect x="424" y="88" width="182" height="150" rx="12" fill="#221720" stroke="#5b2a35"/>
+    <rect x="497" y="110" width="32" height="24" rx="3" fill="none" stroke="#d7677f" stroke-width="2"/>
+    <path d="M497 118 h32 M505 110 v-4 M521 110 v-4" stroke="#d7677f" stroke-width="2" fill="none"/>
+    <text x="515" y="170" fill="#ffd7df" font-size="14" font-weight="600" text-anchor="middle">Цены и договоры</text>
+    <text x="515" y="192" fill="#c9a8b1" font-size="12" text-anchor="middle">закупочные цены,</text>
+    <text x="515" y="210" fill="#c9a8b1" font-size="12" text-anchor="middle">условия, себестоимость</text>
+  </g>
+
+  <g>
+    <rect x="622" y="88" width="170" height="150" rx="12" fill="#221720" stroke="#5b2a35"/>
+    <rect x="687" y="108" width="40" height="28" rx="4" fill="none" stroke="#d7677f" stroke-width="2"/>
+    <path d="M687 118 h40 M687 128 h40" stroke="#d7677f" stroke-width="2" fill="none"/>
+    <text x="707" y="170" fill="#ffd7df" font-size="14" font-weight="600" text-anchor="middle">Базы клиентов</text>
+    <text x="707" y="192" fill="#c9a8b1" font-size="12" text-anchor="middle">выгрузки, таблицы</text>
+    <text x="707" y="210" fill="#c9a8b1" font-size="12" text-anchor="middle">с контактами</text>
+  </g>
+
+  <rect x="28" y="250" width="764" height="58" rx="10" fill="#16281f" stroke="#2f8f5b"/>
+  <text x="48" y="274" fill="#a9e6bf" font-size="14">В чат: «Клиент, 40 лет, просрочка 12 дней, сумма 48 000» — этого достаточно для задачи.</text>
+  <text x="48" y="296" fill="#a9e6bf" font-size="14">Внутри компании: имена, паспорт, телефоны, точные суммы по договорам.</text>
+</svg>

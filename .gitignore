@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv2/
+venv/
+
+# PyInstaller
+build/
+build_*/
+dist/
+dist_*/
+spec_*/
+*.spec.bak
+AI101dbg.spec
+
+# Логи и временные файлы
+*.log
+*.status
+*.bak_*
+*.tar.gz
+
+# Секреты и служебные файлы (в репозиторий не попадают)
+.env
+keys/
+server/config.php
+server/__cfg_*
+server/keys_*.txt
+server/lic_state.lock
+server/license_state.php
+
+# Старые каталоги сборки
+build*/
+
+# Не используется в текущей версии
+worker/
+assets/license.json

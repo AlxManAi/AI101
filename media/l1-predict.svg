@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="300" rx="14" fill="#0f1724"/>
+  <text x="28" y="42" fill="#e8edf5" font-size="19" font-weight="600">Один шаг предсказания</text>
+  <text x="28" y="70" fill="#8b99b0" font-size="14">Модель не «понимает» фразу — она считает, какой фрагмент вероятнее всего идёт следующим</text>
+
+  <text x="28" y="118" fill="#e8edf5" font-size="20" font-weight="600">Отгрузка начнётся</text>
+  <rect x="248" y="100" width="3" height="26" fill="#4b86ff"/>
+
+  <g font-size="14" fill="#c9d4e4">
+    <text x="290" y="118">завтра</text>
+    <text x="290" y="152">в пятницу</text>
+    <text x="290" y="186">сегодня</text>
+    <text x="290" y="220">после оплаты</text>
+  </g>
+  <g>
+    <rect x="420" y="104" width="252" height="16" rx="8" fill="#4b86ff"/>
+    <rect x="420" y="138" width="126" height="16" rx="8" fill="#3a6fc4"/>
+    <rect x="420" y="172" width="84" height="16" rx="8" fill="#2f5c9f"/>
+    <rect x="420" y="206" width="54" height="16" rx="8" fill="#284d86"/>
+  </g>
+  <g font-size="13" fill="#8b99b0">
+    <text x="684" y="117">42 %</text>
+    <text x="556" y="151">21 %</text>
+    <text x="514" y="185">14 %</text>
+    <text x="484" y="219">9 %</text>
+  </g>
+  <text x="28" y="266" fill="#6f7d94" font-size="13">Остальные варианты делят оставшиеся проценты. Выбор делается не «по смыслу», а по этим числам.</text>
+</svg>

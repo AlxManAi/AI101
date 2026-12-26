@@ -1,0 +1,7 @@
+fastapi>=0.165
+uvicorn>=0.55
+pydantic>=2.14
+httpx>=0.29
+certifi>=2026.11
+cryptography>=50
+pywebview>=6.2

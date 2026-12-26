@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Знакомство с ИИ — ALX AI Lab</title>
+<style>
+  :root{--bg:#0e1420;--panel:#151d2b;--line:#243044;--text:#e8edf5;--muted:#93a1b8;--accent:#3f7ae0;--ok:#2f8f5b;--bad:#a33846;--warn:#b98a2a}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.6 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden}
+  header{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid var(--line);background:#0b111b;flex:0 0 auto}
+  .logo{font-weight:700;letter-spacing:.06em;font-size:15px}
+  .logo span{color:var(--accent)}
+  .brand-sub{color:var(--muted);font-size:12px}
+  .watermark{margin-left:auto;color:#5d6b83;font-size:11px;text-align:right}
+  main{max-width:900px;margin:0 auto;padding:26px 22px 60px;height:calc(100vh - 79px);overflow-y:auto;overscroll-behavior:contain}
+  main::-webkit-scrollbar{width:10px}
+  main::-webkit-scrollbar-thumb{background:#2a3a52;border-radius:5px}
+  h1{font-size:24px;margin:0 0 6px}
+  h2{font-size:18px;margin:26px 0 8px}
+  .sub{color:var(--muted);margin-bottom:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .btn{display:inline-block;border:0;border-radius:9px;padding:11px 18px;font-size:14px;cursor:pointer;background:#3568cc;color:#fff;transition:background .15s}
+  .btn:hover{background:#2f5fbb}
+  .btn:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(63,122,224,.45)}
+  .btn.ghost:focus-visible{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .btn.ghost{background:#1e293a;color:var(--text)}
+  .btn:disabled{opacity:.5;cursor:default}
+  input[type=text],textarea{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#0f1724;color:var(--text);font:14px/1.5 inherit}
+  textarea{min-height:120px;resize:vertical}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .err{color:#ffb3ba}
+  .notice{margin:0 0 14px;padding:11px 14px;border-radius:9px;font-size:14px;border:1px solid #5b2a35;background:#221720;color:#ffd7df}
+  .notice.ok{border-color:#2f8f5b;background:#16281f;color:#a9e6bf}
+  .ok{color:#8fe0b0}
+  .muted{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#1b2433}
+  ul{padding-left:20px}
+  .callout{border-left:3px solid var(--accent);background:#16202f;padding:12px 14px;border-radius:8px;margin:12px 0}
+  .callout b{display:block;margin-bottom:3px}
+  .fig{margin:18px 0;padding:0}
+  .fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#0f1724}
+  .fig figcaption{color:var(--muted);font-size:12px;margin-top:6px}
+  .lesson-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--panel)}
+  .lesson-row.locked{opacity:.55}
+  .badge{font-size:12px;padding:3px 9px;border-radius:10px;background:#1e293a;color:var(--muted)}
+  .badge.ok{background:#183b2a;color:#8fe0b0}
+  .quiz-q{margin:18px 0}
+  .quiz-q label{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+  .quiz-q label:hover{border-color:var(--accent)}
+  .quiz-q input{margin-right:8px}
+  .res{border-left:3px solid var(--line);padding-left:12px;margin:12px 0}
+  .res.ok{border-color:var(--ok)} .res.bad{border-color:var(--bad)}
+  .cert{border:2px solid var(--accent);border-radius:14px;padding:22px 34px;text-align:center;background:#111a26}
+     .cert h2{font-size:24px;margin:4px 0 14px}
+     .cert .name{font-size:28px;font-weight:700;margin:6px 0}
+  .hidden{display:none!important}
+  .bar{height:6px;background:#1b2433;border-radius:4px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  /* первый экран курса */
+  #screen-license{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:start;padding:8px 0 6px}
+  .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7fb0ff;margin-bottom:12px}
+  #screen-license h1{font-size:40px;line-height:1.12;letter-spacing:-.02em;margin:0 0 16px;max-width:19ch;text-wrap:balance}
+  .lead{color:#c7d2e2;font-size:16px;line-height:1.6;max-width:52ch;margin:0 0 26px}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px;border-top:1px solid var(--line);padding-top:20px}
+  .fact b{display:block;font-size:20px;line-height:1.25;margin-bottom:3px;font-variant-numeric:tabular-nums}
+  .fact span{font-size:13px;color:#a6b4c8}
+  .start-card{padding:24px;border-color:#2f415c;box-shadow:0 16px 40px rgba(4,10,20,.45)}
+  .start-card h2{margin-top:0;font-size:17px}
+  .start-card .muted{margin:0 0 16px}
+  .field-label{display:block;font-size:13px;color:#a6b4c8;margin-bottom:7px}
+  .req{font-size:11px;color:#7f8ea6;margin-left:2px}
+  .start-card input{height:44px;margin-bottom:0}
+  .start-card input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(63,122,224,.22)}
+  .start-card input.invalid{border-color:#a33846;box-shadow:0 0 0 3px rgba(163,56,70,.2)}
+  .btn.wide{width:100%;height:46px;padding:0 18px;font-size:15px;font-weight:600}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .fineprint{font-size:12.5px;line-height:1.55;color:#8b9ab2;margin:14px 0 0}
+  @media (max-width:860px){#screen-license{grid-template-columns:1fr;gap:24px}#screen-license h1{font-size:29px}}
+  /* урок: ритм текста и визуальные блоки */
+  #lessonBody p{margin:0 0 16px;max-width:72ch;color:#dbe4f0}
+  #lessonBody h2{margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:19px}
+  #lessonBody h2:first-child{margin-top:0}
+  .lead2{font-size:17px;line-height:1.55;color:#eef3fa;margin:0 0 18px;max-width:62ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+  .chip{font-size:12.5px;padding:6px 12px;border:1px solid #2c3d57;border-radius:999px;color:#cfe0f5;background:#131c29}
+  .steps{display:grid;gap:14px;margin:8px 0 20px}
+  .step{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+  .step-n{width:30px;height:30px;border-radius:9px;background:#1b2740;color:#8fb6ea;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
+  .step-title{font-weight:600;margin-bottom:4px}
+  .step-body p{margin:0 0 8px}
+  .quote{font-size:13.5px;color:#b9c8dc;border-left:2px solid #33507a;padding-left:10px;max-width:64ch}
+  .compare{display:grid;gap:14px;margin:14px 0 22px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .side{border:1px solid var(--line);border-radius:12px;padding:14px;background:#121a26}
+  .side.weak{border-color:#4a2630;border-left:3px solid #c2556b;background:#1a1218}
+  .side.strong{border-color:#22452f;border-left:3px solid #2f9e67;background:#101a15}
+  .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+  .tag.bad{color:#f093a2}
+  .tag.good{color:#8fe0b0}
+  .tag.bad::before{content:"✕  "}
+  .tag.good::before{content:"✓  "}
+  .side .q{font-size:14.5px;color:#e8eef7;margin-bottom:8px}
+  .side .note{font-size:13px;color:#9fb0c4}
+  .warnbox{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;border:1px solid #3a2f1c;background:#1a1710;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:14px;color:#e7dcc6}
+  .warnbox>span{width:22px;height:22px;border-radius:50%;background:#3a2f1c;color:#e3b96b;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+  .warnbox>span.num{background:#2a2416;color:#e8c07a;font-variant-numeric:tabular-nums}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0 18px}
+  .card-i{border:1px solid var(--line);border-radius:12px;padding:14px;background:#121a26}
+  .card-i h3{margin:0 0 8px;font-size:15px}
+  .card-i p{margin:0 0 8px;font-size:13.5px;max-width:none}
+  .card-i .miss{color:#d9a77a}
+  .example{border:1px solid #2c3d57;border-radius:14px;padding:16px;background:#111a26;margin:14px 0 22px}
+  .ex-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .btn.small{padding:7px 12px;font-size:12.5px}
+  .ex-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7f8ea6;margin:14px 0 6px}
+  .mono{font:13px/1.6 "Cascadia Mono",Consolas,monospace;background:#0d1420;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;color:#cfe0f5}
+  .answer{white-space:pre-wrap;background:#0f1a17;border:1px solid #22452f;border-radius:10px;padding:12px;color:#dbe9e2;font-size:14px}
+  .example .note{font-size:13px;color:#9fb0c4;margin-top:10px;max-width:70ch}
+  @media (max-width:720px){.pair{grid-template-columns:1fr}}
+  /* уровни и словарь */
+  .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+  .lvl{border:1px solid var(--line);border-radius:12px;padding:14px;background:#121a26;opacity:.82}
+  .lvl.now{border-color:#3568cc;background:#111c2e;opacity:1;box-shadow:0 0 0 1px rgba(53,104,204,.35)}
+  .lvl-title{font-weight:600;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lvl-badge{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#3568cc;color:#fff}
+  .lvl p{font-size:13px;margin:0 0 10px;max-width:none;color:#b9c8dc}
+  .lvl ul{margin:0;padding-left:18px}
+  .lvl li{font-size:12.5px;color:#93a1b8;margin-bottom:4px}
+  .glossary{margin:12px 0 18px;border-top:1px solid var(--line)}
+  .g-row{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid #1c2634}
+  .g-row dt{font-weight:600;font-size:13.5px;color:#cfe0f5}
+  .g-row dd{margin:0;font-size:13.5px;color:#a6b4c8}
+  @media (max-width:820px){.levels{grid-template-columns:1fr}.g-row{grid-template-columns:1fr;gap:2px}}
+  /* рецепты: промпт + что проверить */
+  .recipes{display:grid;gap:12px;margin:14px 0 20px}
+  .recipe{border:1px solid var(--line);border-radius:12px;padding:14px;background:#121a26}
+  .recipe-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+  .recipe-head b{font-size:14.5px}
+  .mono.small{font-size:12.5px;padding:10px 12px}
+  .check{font-size:13px;color:#9fd3b0;margin-top:8px}
+  .check b{color:#c8e6d5}
+  /* печать свидетельства: тёмный A4 на весь лист */
+  @media print{
+    @page{size:A4 portrait;margin:0}
+    html,body{height:auto!important;overflow:visible!important;background:#0e1420!important;color:#e8edf5!important}
+    header{display:none!important}
+    main{height:auto!important;overflow:visible!important;max-width:none!important;padding:0!important;margin:0!important}
+    section{display:none!important}
+    #screen-cert{display:block!important}
+    .row,.btn,.notice{display:none!important}
+    .cert{width:100%!important;min-height:297mm;margin:0!important;border:0!important;border-radius:0!important;
+      padding:34mm 22mm!important;background:#0e1420!important;color:#e8edf5!important;box-shadow:none!important;
+      display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+      -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;position:relative}
+    .cert::before{content:"";position:absolute;inset:12mm;border:2px solid #3568cc;border-radius:2px}
+    .cert h2{color:#fff!important;font-size:26pt!important;line-height:1.2;position:relative}
+    .cert .name{color:#fff!important;font-size:34pt!important;position:relative}
+    .cert .logo{color:#9dc0f5!important;position:relative}
+    .cert .muted{color:#c3d0e2!important;font-size:11pt!important;position:relative}
+    .cert svg{width:84px;height:84px}
+  }
+
+
+
+
+</style>
+</head>
+<body>
+<header>
+  <svg width="46" height="46" viewBox="0 0 512 512" aria-hidden="true">
+    <defs><linearGradient id="ringh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4b86ff"/><stop offset="1" stop-color="#7a4bff"/></linearGradient></defs>
+    <circle cx="256" cy="238" r="150" fill="none" stroke="url(#ringh)" stroke-width="22"/>
+    <text x="256" y="286" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+          font-size="150" font-weight="700" fill="#ffffff">101</text>
+    <text x="256" y="366" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+          font-size="52" font-weight="600" letter-spacing="12" fill="#8b99b0">AI</text>
+  </svg>
+  <div>
+    <div class="logo">AI<span>101</span></div>
+    <div class="brand-sub">ALX AI Lab · Учебный центр</div>
+
+  </div>
+  <div class="watermark" id="wm"></div>
+</header>
+<main>
+  <section id="screen-license">
+    <div class="hero-copy">
+      <div class="kicker">Курс для сотрудников</div>
+      <h1>ИИ за вечер: от&nbsp;«что&nbsp;это» до первых рабочих промптов</h1>
+      <p class="lead">Три коротких урока: как устроены современные модели, как с ними разговаривать, чтобы получать готовый результат, и какие промпты закрывают рабочие задачи с первого дня.</p>
+      <div class="facts">
+        <div class="fact"><b>3</b><span>урока, около 50&nbsp;минут</span></div>
+        <div class="fact"><b>8</b><span>практических заданий</span></div>
+        <div class="fact"><b>1</b><span>свидетельство</span></div>
+      </div>
+    </div>
+    <div class="card start-card">
+      <h2>Начните обучение</h2>
+            <p class="muted">Прогресс сохраняется автоматически, можно вернуться в любой момент.</p>
+            <label class="field-label" for="accessCode">Код доступа к курсу <span class="req">(обязательно)</span></label>
+            <input type="text" id="accessCode" placeholder="Например, AI-2026" autocomplete="off">
+            <label class="field-label" for="userName" style="margin-top:14px">Имя и фамилия для свидетельства <span class="req">(обязательно)</span></label>
+            <input type="text" id="userName" placeholder="Например, Анна Петрова" autocomplete="name">
+            <div class="row" style="margin-top:14px">
+              <button class="btn wide" id="activateBtn" disabled>Начать курс</button>
+            </div>
+            <span id="licenseMsg" role="status"></span>
+            <p class="fineprint">Код выдаёт администратор. Имя нужно для свидетельства. Дальше курс работает локально.</p>
+    </div>
+  </section>
+
+
+
+  <section id="screen-map" class="hidden">
+    <h1>Ваш курс</h1>
+    <p class="sub" id="mapSub"></p>
+    <div id="lessonList"></div>
+    <div class="card hidden" id="finishCard">
+      <p><b>Курс пройден.</b> Свидетельство готово, уроки закрыты.</p>
+      <button class="btn" id="certBtn">Открыть свидетельство</button>
+    </div>
+  </section>
+
+  <section id="screen-lesson" class="hidden">
+    <div class="row"><button class="btn ghost" id="backBtn">← К списку уроков</button></div>
+    <h1 id="lessonTitle"></h1>
+    <p class="sub" id="lessonSub"></p>
+    <div id="lessonBody"></div>
+    <div class="card">
+      <div class="row">
+        <button class="btn" id="quizBtn">Перейти к тесту</button>
+        <span class="muted" id="quizHint"></span>
+      </div>
+    </div>
+    <div id="practiceBox"></div>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="row"><button class="btn ghost" id="quizBack">← К уроку</button></div>
+    <h1 id="quizTitle"></h1>
+    <p class="sub">Порог — 70 %. Ниже порога вопросы будут другими, урок нужно перечитать.</p>
+    <div id="quizBody"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="submitQuiz">Проверить ответы</button></div>
+    <div id="quizResult"></div>
+  </section>
+
+  <section id="screen-cert" class="hidden">
+    <div class="cert" id="certBox"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn ghost" id="certBack">← В курс</button>
+      <button class="btn" id="printBtn">Сохранить как PDF</button>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let currentLesson = 0, quizQuestions = [], statusData = null;
+let lessonRead = false;
+
+function lessonIsRead() {
+  const m = document.querySelector('main');
+  if (!m) return true;
+  return m.scrollTop + m.clientHeight >= m.scrollHeight - 60;
+}
+
+function updateQuizGate() {
+  const btn = $('quizBtn');
+  if (!btn) return;
+  const total = btn.dataset.questions || '';
+  btn.disabled = !lessonRead;
+  if (lessonRead) {
+    $('quizHint').textContent = total ? `Вопросов в банке: ${total}, на попытку — 10.` : '';
+  } else {
+    $('quizHint').textContent = 'Дочитайте урок до конца — после этого откроется тест.';
+  }
+}
+
+document.addEventListener('scroll', (e) => {
+  if (!lessonRead && e.target && e.target.tagName === 'MAIN' && lessonIsRead()) {
+    lessonRead = true;
+    updateQuizGate();
+  }
+}, true);
+
+
+function note(msg, kind = 'err') {
+  let el = document.getElementById('notice');
+  if (!msg) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'notice';
+    document.querySelector('main').prepend(el);
+  }
+  el.className = 'notice ' + kind;
+  el.textContent = msg;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.remove(), 8000);
+}
+
+async function api(path, body) {
+  const opt = body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {};
+  const r = await fetch(path, opt);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || data.detail || ('HTTP ' + r.status));
+  return data;
+}
+function show(name) {
+  ['license','map','lesson','quiz','cert'].forEach(s => $('screen-' + s).classList.add('hidden'));
+  $('screen-' + name).classList.remove('hidden');
+  const scroller = document.querySelector('main');
+  if (scroller) scroller.scrollTop = 0;
+  window.scrollTo(0,0);
+}
+function renderBlocks(blocks) {
+  return (blocks || []).map(b => {
+    if (b.type === 'h2') return `<h2>${esc(b.text)}</h2>`;
+    if (b.type === 'lead') return `<p class="lead2">${esc(b.text)}</p>`;
+    if (b.type === 'p') return `<p>${esc(b.text)}</p>`;
+    if (b.type === 'list') return `<ul>${(b.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+    if (b.type === 'table') {
+      const head = `<tr>${(b.headers||[]).map(h=>`<th>${esc(h)}</th>`).join('')}</tr>`;
+      const rows = (b.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+      return `<table>${head}${rows}</table>`;
+    }
+    if (b.type === 'callout') return `<div class="callout"><b>${esc(b.title||'')}</b>${esc(b.text||'')}</div>`;
+    if (b.type === 'image') return `<figure class="fig"><img src="${esc(b.src)}" alt="${esc(b.alt || b.caption || '')}" loading="lazy">${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:''}</figure>`;
+    if (b.type === 'chips') return `<div class="chips">${(b.items||[]).map(i=>`<span class="chip">${esc(i)}</span>`).join('')}</div>`;
+    if (b.type === 'steps') return `<div class="steps">${(b.items||[]).map(s=>`
+      <div class="step"><div class="step-n">${esc(s.n)}</div><div class="step-body">
+        <div class="step-title">${esc(s.title)}</div>
+        <p>${esc(s.text)}</p>
+        ${s.sample ? `<div class="quote">${esc(s.sample)}</div>` : ''}
+      </div></div>`).join('')}</div>`;
+    if (b.type === 'compare') return `<div class="compare">${(b.pairs||[]).map(p=>`
+      <div class="pair">
+        <div class="side weak"><div class="tag bad">Так не работает</div><div class="q">«${esc(p.weak)}»</div><div class="note">${esc(p.weak_note)}</div></div>
+        <div class="side strong"><div class="tag good">Так работает</div><div class="q">«${esc(p.strong)}»</div><div class="note">${esc(p.result)}</div></div>
+      </div>`).join('')}</div>`;
+    if (b.type === 'example') return `<div class="example">
+      <div class="ex-head"><b>${esc(b.title)}</b><button class="btn ghost small" data-copy="${esc(b.prompt)}">Скопировать промпт</button></div>
+      <div class="ex-label">Промпт</div>
+      <div class="mono">${esc(b.prompt)}</div>
+      <div class="ex-label">Что вернёт модель</div>
+      <div class="answer">${esc(b.answer)}</div>
+      ${b.note ? `<div class="note">${esc(b.note)}</div>` : ''}
+    </div>`;
+    if (b.type === 'cards') return `<div class="cards">${(b.items||[]).map(c=>`
+      <div class="card-i"><h3>${esc(c.title)}</h3>
+        <p>${esc(c.when)}</p>
+        <p class="muted"><b>Указать:</b> ${esc(c.need)}</p>
+        <p class="miss"><b>Промах:</b> ${esc(c.miss)}</p>
+      </div>`).join('')}</div>`;
+    if (b.type === 'warn') return `<div class="warnbox">${b.n ? `<span class="num">${esc(b.n)}</span>` : `<span>!</span>`}<div>${esc(b.text)}</div></div>`;
+    if (b.type === 'levels') return `<div class="levels">${(b.items||[]).map(l=>`
+      <div class="lvl ${l.now ? 'now' : ''}">
+        <div class="lvl-title">${esc(l.title)}${l.now ? '<span class="lvl-badge">вы здесь</span>' : ''}</div>
+        <p>${esc(l.text)}</p>
+        <ul>${(l.list||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+      </div>`).join('')}</div>`;
+    if (b.type === 'glossary') return `<dl class="glossary">${(b.items||[]).map(g=>`
+      <div class="g-row"><dt>${esc(g.term)}</dt><dd>${esc(g.text)}</dd></div>`).join('')}</dl>`;
+    if (b.type === 'recipes') return `<div class="recipes">${(b.items||[]).map(r=>`
+      <div class="recipe">
+        <div class="recipe-head"><b>${esc(r.title)}</b><button class="btn ghost small" data-copy="${esc(r.prompt)}">Скопировать</button></div>
+        <div class="mono small">${esc(r.prompt)}</div>
+        <div class="check"><b>Проверить:</b> ${esc(r.check)}</div>
+      </div>`).join('')}</div>`;
+    return '';
+  }).join('');
+}
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate = s => { const d = String(s || '').slice(0, 10); return d ? d.slice(8,10) + '.' + d.slice(5,7) + '.' + d.slice(0,4) : ''; };
+
+function paintStatus(st) {
+  statusData = st;
+  if (!st.activated) { show('license'); return; }
+  $('wm').textContent = (st.name || '') + ' · ' + (st.license_id || '');
+  $('mapSub').textContent = 'Здравствуйте, ' + st.name + '. Уроки открываются по очереди: следующий — после теста на 70 % и выше.';
+  const rows = Object.entries(st.lessons || {}).map(([n, l]) => {
+    const badge = l.passed ? `<span class="badge ok">пройден · ${l.score}%</span>`
+      : (l.unlocked ? '<span class="badge">доступен</span>' : '<span class="badge">закрыт</span>');
+    const action = l.passed ? `<button class="btn ghost" data-open="${n}">Повторить</button>`
+      : (l.unlocked ? `<button class="btn" data-open="${n}">Начать</button>` : '');
+    return `<div class="lesson-row ${l.unlocked ? '' : 'locked'}">
+      <div><b>Урок ${n}.</b> ${esc(l.title)}</div><div class="row">${badge}${action}</div></div>`;
+  }).join('');
+  const devMode = new URLSearchParams(location.search).has('dev');
+  $('lessonList').innerHTML = rows + (devMode
+    ? '<p style="margin:20px 0 0"><button class="btn ghost" id="resetBtn" style="font-size:12px;padding:7px 12px">Сбросить прогресс (для теста)</button></p>'
+    : '');
+
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openLesson(+b.dataset.open));
+  $('finishCard').classList.toggle('hidden', !st.finished);
+  show('map');
+}
+
+async function openLesson(n) {
+  currentLesson = n;
+  try {
+    const data = await api('/api/lesson/' + n);
+    const lesson = data.lesson;
+    $('lessonTitle').textContent = 'Урок ' + n + '. ' + lesson.title;
+    $('lessonSub').textContent = (lesson.subtitle || '') + (lesson.duration_min ? ' · ~' + lesson.duration_min + ' мин' : '');
+    $('lessonBody').innerHTML = renderBlocks(lesson.blocks);
+    $('quizHint').textContent = '';
+    lessonRead = false;
+    const box = $('practiceBox');
+    box.innerHTML = '';
+    if ((lesson.practice || []).length) {
+      box.innerHTML = '<h2>Тренажёр промптов</h2><p class="muted">Напишите промпт для задания, получите ответ модели и разбор по четырём критериям.</p>';
+      lesson.practice.forEach(t => {
+        const id = 'task-' + t.id;
+        box.insertAdjacentHTML('beforeend', `
+          <div class="card" data-task="${esc(t.id)}">
+            <h2 style="margin-top:0">${esc(t.title)}</h2>
+            <p>${esc(t.task)}</p>
+            <p class="muted">Подсказка: ${esc(t.hint || '—')}</p>
+            <textarea id="${id}"></textarea>
+            <div class="row" style="margin-top:10px">
+              <button class="btn" data-run="${esc(t.id)}">Отправить промпт</button>
+              <span class="muted" data-msg="${esc(t.id)}"></span>
+            </div>
+            <div data-out="${esc(t.id)}"></div>
+          </div>`);
+      });
+      box.querySelectorAll('[data-run]').forEach(btn => btn.onclick = () => runPractice(btn.dataset.run));
+    }
+    $('quizBtn').dataset.questions = lesson.quiz_count || '';
+    show('lesson');
+    setTimeout(() => {
+      if (lessonIsRead()) lessonRead = true;
+      updateQuizGate();
+    }, 150);
+  } catch (e) { note(e.message); }
+}
+
+async function runPractice(taskId) {
+  const prompt = $('task-' + taskId).value.trim();
+  const msg = document.querySelector(`[data-msg="${taskId}"]`);
+  const out = document.querySelector(`[data-out="${taskId}"]`);
+  if (prompt.length < 15) { msg.textContent = 'Слишком коротко — напишите подробнее'; return; }
+  msg.textContent = 'модель думает…';
+  try {
+    const data = await api('/api/practice/' + currentLesson, {task_id: taskId, prompt});
+    msg.textContent = '';
+    const checks = Object.entries(data.rubric.checks).map(([k, v]) => `${v ? '✓' : '✗'} ${k}`).join(' · ');
+    out.innerHTML = `<div class="card" style="background:#101a28">
+      <div><b>Проверка промпта: ${data.rubric.score} %</b> <span class="muted">${checks}</span></div>
+      ${data.rubric.hint ? `<p class="muted">${esc(data.rubric.hint)}</p>` : ''}
+      <h2 style="margin-top:14px">Ответ модели</h2>
+      <div class="muted" style="white-space:pre-wrap">${esc(data.answer || data.error || '')}</div>
+      <h2 style="margin-top:14px">Сильный вариант промпта</h2>
+      <div class="muted" style="white-space:pre-wrap">${esc(data.good_example || '')}</div>
+    </div>`;
+  } catch (e) { msg.textContent = e.message; }
+}
+
+async function startQuiz() {
+  try {
+    const data = await api('/api/quiz/' + currentLesson);
+    quizQuestions = data.questions;
+    $('quizTitle').textContent = 'Тест по уроку ' + currentLesson;
+    $('quizBody').innerHTML = quizQuestions.map((q, i) => `
+      <div class="quiz-q"><div><b>${i + 1}.</b> ${esc(q.question)}</div>
+      ${(q.options || []).map((o, j) => `<label><input type="radio" name="${q.id}" value="${j}">${esc(o)}</label>`).join('')}
+      </div>`).join('');
+    $('quizResult').innerHTML = '';
+    show('quiz');
+  } catch (e) { note(e.message); }
+}
+
+async function submitQuiz() {
+  const answers = {};
+  quizQuestions.forEach(q => {
+    const el = document.querySelector(`input[name="${q.id}"]:checked`);
+    if (el) answers[q.id] = +el.value;
+  });
+  const missing = quizQuestions.length - Object.keys(answers).length;
+  if (missing > 0) {
+    $('quizResult').innerHTML = `<div class="card"><p class="err">Отвечено ${Object.keys(answers).length} из ${quizQuestions.length}.
+      Ниже отмечены вопросы без ответа — пройдите их и нажмите «Проверить ответы» снова.</p></div>`;
+    quizQuestions.forEach((q, i) => {
+      const mark = document.querySelector(`input[name="${q.id}"]:checked`) ? '' : `<span class="err"> — ответа нет</span>`;
+      const head = document.querySelectorAll('.quiz-q')[i]?.querySelector('b');
+      if (head && mark) head.innerHTML += mark;
+    });
+    $('quizResult').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  const data = await api('/api/quiz/' + currentLesson, {answers});
+  if (data.status) statusData = data.status;
+  const rows = data.details.map((d, i) => `<div class="res ${d.ok ? 'ok' : 'bad'}">
+      <b>${i + 1}. ${d.ok ? 'верно' : 'ошибка'}</b> — ${esc(d.question)}
+      <div class="muted">Правильный ответ: ${esc((d.options || [])[d.correct] ?? '—')}. ${esc(d.explain || '')}</div>
+    </div>`).join('');
+  $('quizResult').innerHTML = `<div class="card"><h2 style="margin-top:0">${data.passed ? 'Тест пройден' : 'Результат'}: ${data.score} %</h2>
+    ${data.passed ? '<p class="ok">Урок засчитан, следующий открыт.</p>' : '<p class="err">Для зачёта нужно 70 %. Перечитайте урок и попробуйте снова — вопросы будут другие.</p>'}
+    ${rows}
+    <div class="row" style="margin-top:12px">
+      ${data.passed ? '<button class="btn" onclick="paintStatus(statusData)">К списку уроков</button>' : '<button class="btn" onclick="startQuiz()">Пройти заново</button>'}
+    </div></div>`;
+}
+
+$('activateBtn').onclick = async () => {
+  const msg = $('licenseMsg');
+  const nameField = $('userName');
+  const codeField = $('accessCode');
+  const name = nameField.value.trim();
+  const code = codeField.value.trim();
+  if (!code) {
+    codeField.classList.add('invalid');
+    codeField.focus();
+    msg.textContent = 'Введите код доступа — его выдал администратор.';
+    msg.className = 'err';
+    return;
+  }
+  if (name.length < 3) {
+    nameField.classList.add('invalid');
+    nameField.focus();
+    msg.textContent = 'Впишите имя и фамилию — без них не выдадут свидетельство.';
+    msg.className = 'err';
+    return;
+  }
+  msg.textContent = 'проверяем код…'; msg.className = 'muted';
+  try {
+    await api('/api/activate', {name, code});
+    msg.textContent = '';
+    paintStatus(await api('/api/status'));
+  } catch (e) {
+    msg.textContent = e.message; msg.className = 'err';
+    codeField.classList.add('invalid');
+  }
+};
+
+function updateActivateBtn() {
+  const okName = ($('userName').value.trim().length >= 3);
+  const okCode = ($('accessCode').value.trim().length > 0);
+  $('activateBtn').disabled = !(okName && okCode);
+}
+$('userName').addEventListener('input', (e) => {
+  updateActivateBtn();
+  if (e.target.value.trim().length >= 3) { e.target.classList.remove('invalid'); $('licenseMsg').textContent = ''; }
+});
+$('accessCode').addEventListener('input', (e) => {
+  updateActivateBtn();
+  if (e.target.value.trim().length > 0) { e.target.classList.remove('invalid'); $('licenseMsg').textContent = ''; }
+});
+$('userName').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !$('activateBtn').disabled) $('activateBtn').click();
+});
+$('accessCode').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !$('activateBtn').disabled) $('activateBtn').click();
+});
+
+
+function withReset(html) {
+  return html + '<p style="margin:18px 0 0"><button class="btn ghost" id="resetBtn" style="font-size:12px;padding:7px 12px">Сбросить прогресс (для теста)</button></p>';
+}
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  const text = btn.dataset.copy || '';
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch {}
+    ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = 'Скопировано';
+  setTimeout(() => { btn.textContent = old; }, 1600);
+});
+
+document.addEventListener('click', async (e) => {
+  if (e.target && e.target.id === 'resetBtn') {
+    if (!confirm('Сбросить весь прогресс курса? Это для тестирования — пройденные уроки обнулятся.')) return;
+    try {
+      await api('/api/reset', {});
+      paintStatus(await api('/api/status'));
+    } catch (err) { note(err.message); }
+  }
+});
+
+$('backBtn').onclick = () => paintStatus(statusData || {activated: true, lessons: {}});
+$('quizBtn').onclick = startQuiz;
+$('quizBack').onclick = () => show('lesson');
+$('submitQuiz').onclick = submitQuiz;
+$('certBtn').onclick = async () => {
+  try {
+    const c = await api('/api/certificate');
+    $('certBox').innerHTML = `
+      <svg width="86" height="86" viewBox="0 0 512 512" aria-hidden="true">
+        <defs><linearGradient id="ringc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4b86ff"/><stop offset="1" stop-color="#7a4bff"/></linearGradient></defs>
+        <circle cx="256" cy="238" r="150" fill="none" stroke="url(#ringc)" stroke-width="22"/>
+        <text x="256" y="286" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+              font-size="150" font-weight="700" fill="#ffffff">101</text>
+        <text x="256" y="366" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+              font-size="52" font-weight="600" letter-spacing="12" fill="#8b99b0">AI</text>
+      </svg>
+      <div class="logo" style="font-size:15px;margin-top:10px">AI<span>101</span> · ALX AI LAB</div>
+      <div class="muted" style="margin-top:8px">сертификат о прохождении курса</div>
+      <h2>Знакомство с искусственным интеллектом</h2>
+      <div class="muted">выдан</div>
+      <div class="name">${esc(c.name)}</div>
+      <div class="muted">за прохождение курса · итоговый балл ${c.score} %</div>
+      <div class="muted" style="margin-top:18px">${fmtDate(c.finished_at)} · ALX AI Lab</div>
+      <div class="muted" style="margin-top:22px;font-size:11px">Внутренний документ ALX AI Lab</div>`;
+    show('cert');
+  } catch (e) { note(e.message); }
+};
+$('certBack').onclick = () => paintStatus(statusData);
+$('printBtn').onclick = () => {
+  note('В окне печати откройте «Дополнительные настройки» и включите «Фоновая графика» — иначе фон не напечатается.', 'ok');
+  setTimeout(() => window.print(), 1200);
+};
+
+(async () => { try { paintStatus(await api('/api/status')); } catch { show('license'); } })();
+</script>
+</body>
+</html>
