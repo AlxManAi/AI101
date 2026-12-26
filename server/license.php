@@ -17,6 +17,7 @@
 require __DIR__ . '/lic_state.php';
 
 const MAX_ACTIVATIONS_PER_IP = 5;    // активаций с одного IP в сутки
+const MAX_BAD_CODE_PER_IP    = 20;   // неверных кодов с одного IP в сутки (антиперебор)
 const DAY_WINDOW             = 86400;
 
 // ---- читаем вход (POST JSON) ----
@@ -29,11 +30,7 @@ $code = isset($in['code']) ? trim((string)$in['code']) : '';
 $hwid = isset($in['hwid']) ? strtolower(trim((string)$in['hwid'])) : '';
 $name = isset($in['name']) ? trim((string)$in['name']) : '';
 
-// ---- код ----
-if ($code !== ACCESS_CODE) {
-    echo json_encode(['status' => 'invalid', 'message' => 'Неверный код доступа']); exit;
-}
-// ---- hwid форма ----
+// ---- hwid форма и имя ----
 if (!plausible_hwid($hwid)) {
     echo json_encode(['status' => 'bad_request', 'message' => 'Некорректный идентификатор машины']); exit;
 }
@@ -48,6 +45,23 @@ if ($lock) { flock($lock, LOCK_EX); }
 $state = load_state();
 $used  = $state['used'];
 $limit = (int)$state['limit'];
+
+// ---- код доступа + антиперебор: неверные попытки считаются по IP за сутки ----
+$ip    = client_ip();
+$ipday = (int)floor(time() / DAY_WINDOW);
+$bad   = $state['bad_code'][$ip] ?? ['day' => 0, 'n' => 0];
+if ($bad['day'] !== $ipday) { $bad = ['day' => $ipday, 'n' => 0]; }
+if ($bad['n'] >= MAX_BAD_CODE_PER_IP) {
+    if ($lock) { flock($lock, LOCK_UN); fclose($lock); }
+    echo json_encode(['status' => 'rate_limited', 'message' => 'Слишком много неверных кодов — попробуйте завтра']); exit;
+}
+if ($code !== ACCESS_CODE) {
+    $bad['n'] += 1;
+    $state['bad_code'][$ip] = $bad;
+    save_state($state);
+    if ($lock) { flock($lock, LOCK_UN); fclose($lock); }
+    echo json_encode(['status' => 'invalid', 'message' => 'Неверный код доступа']); exit;
+}
 
 // 1) та же машина уже активирована?
 if (isset($used[$hwid])) {
